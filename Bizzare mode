@@ -1,1 +1,549 @@
+require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("ɾǝɾǝɾǝɾ pǝʇnɔǝxǝ ǝpoɯ ǝɹɐzzᴉq sɹoop",true)
+wait(2) require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("<•> (: uʍouʞu∩ ʎq puɐW",true)
 
+
+local function makeEmeraldDoor(door)
+    if not door or not door:IsA("Model") then
+        return
+    end
+
+    -- Make every visible part of the door emerald
+    for _, obj in ipairs(door:GetDescendants()) do
+        if obj:IsA("BasePart") then
+            obj.Material = Enum.Material.Neon
+            obj.Color = Color3.fromRGB(0, 255, 100)
+        end
+
+        -- Hide door numbers / text
+        if obj:IsA("TextLabel") or obj:IsA("TextButton") then
+            obj.Visible = false
+        elseif obj:IsA("SurfaceGui") or obj:IsA("BillboardGui") then
+            obj.Enabled = false
+        elseif obj:IsA("Decal") then
+            -- Only hide decals that are likely part of the door number
+            local name = obj.Name:lower()
+            if name:find("number") or name:find("text") then
+                obj.Transparency = 1
+            end
+        end
+    end
+end
+
+local function scan()
+    for _, obj in ipairs(workspace:GetDescendants()) do
+        local name = obj.Name:lower()
+
+        if obj:IsA("Model") and (
+            name == "door"
+            or name:find("door")
+        ) then
+            makeEmeraldDoor(obj)
+        end
+    end
+end
+
+-- Existing doors
+scan()
+
+-- Newly generated doors
+workspace.DescendantAdded:Connect(function(obj)
+    task.wait(0.1)
+
+    if obj:IsA("Model") then
+        local name = obj.Name:lower()
+
+        if name == "door" or name:find("door") then
+            makeEmeraldDoor(obj)
+        end
+    end
+end)
+
+-- Re-scan periodically in case DOORS changes the door structure
+while task.wait(2) do
+    scan()
+end
+
+
+-- Floating parts 
+local CurrentRooms = workspace:WaitForChild("CurrentRooms")
+
+local spawned = {}
+
+local function createFloatingParts(room)
+    if spawned[room] then return end
+    spawned[room] = true
+
+    -- Random amount: 2-6
+    local amount = math.random(2, 6)
+
+    -- Find the room's approximate center and size
+    local cf, size = room:GetBoundingBox()
+
+    for i = 1, amount do
+        local part = Instance.new("Part")
+        part.Name = "FloatingPart"
+        part.Size = Vector3.new(
+            math.random(5, 15) / 10,
+            math.random(5, 15) / 10,
+            math.random(5, 15) / 10
+        )
+
+        part.Shape = Enum.PartType.Block
+        part.Material = Enum.Material.SmoothPlastic
+        part.Color = Color3.fromRGB(
+            math.random(40, 255),
+            math.random(40, 255),
+            math.random(40, 255)
+        )
+
+        part.Anchored = true
+        part.CanCollide = false
+        part.CanTouch = false
+        part.CanQuery = false
+
+        -- Random position inside the room
+        local x = math.random(-math.floor(size.X * 0.35),
+                              math.floor(size.X * 0.35))
+
+        local y = math.random(3, math.max(4, math.floor(size.Y * 0.7)))
+
+        local z = math.random(-math.floor(size.Z * 0.35),
+                              math.floor(size.Z * 0.35))
+
+        part.Position = cf.Position + Vector3.new(x, y, z)
+
+        part.Parent = room
+
+        -- Random rotation
+        part.CFrame =
+            part.CFrame *
+            CFrame.Angles(
+                math.rad(math.random(0, 360)),
+                math.rad(math.random(0, 360)),
+                math.rad(math.random(0, 360))
+            )
+
+        -- Floating animation
+        task.spawn(function()
+            local startPosition = part.Position
+            local startTime = tick()
+
+            while part.Parent do
+                local elapsed = tick() - startTime
+
+                part.Position =
+                    startPosition +
+                    Vector3.new(
+                        math.sin(elapsed * 1.2 + i) * 1.5,
+                        math.sin(elapsed * 1.5 + i) * 1.2,
+                        math.cos(elapsed * 1.1 + i) * 1.5
+                    )
+
+                part.CFrame =
+                    CFrame.new(part.Position) *
+                    CFrame.Angles(
+                        elapsed * 0.7,
+                        elapsed * 0.9,
+                        elapsed * 0.5
+                    )
+
+                task.wait()
+            end
+        end)
+    end
+end
+
+-- Existing rooms
+for _, room in ipairs(CurrentRooms:GetChildren()) do
+    createFloatingParts(room)
+end
+
+-- New rooms
+CurrentRooms.ChildAdded:Connect(function(room)
+    task.wait(0.5)
+    createFloatingParts(room)
+end)
+
+
+coroutine.wrap(function()
+    while true do
+        wait(100)
+---====== Load spawner ======---
+
+local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/DOORS-Entity-Spawner-V2/main/init.luau"))()
+
+---====== Create entity ======---
+
+local entity = Spawner:Create({
+	Entity = {
+		Name = "Oof",
+		Asset = "rbxassetid://13855537652",
+		HeightOffset = 0
+	},
+	Lights = {
+		Flicker = {
+			Enabled = true,
+			Duration = 5
+		},
+		Shatter = true,
+		Repair = false
+	},
+	Earthquake = {
+		Enabled = false
+	},
+	CameraShake = {
+		Enabled = true,
+		Range = 100,
+		Values = {1.5, 20, 0.1, 1} -- Magnitude, Roughness, FadeIn, FadeOut
+	},
+	Movement = {
+		Speed = 160,
+		Delay = 2,
+		Reversed = false
+	},
+	Rebounding = {
+		Enabled = false,
+		Type = "Ambush",
+		Min = 1,
+		Max = 1,
+		Delay = 2
+	},
+	Damage = {
+		Enabled = true,
+		Range = 40,
+		Amount = 125
+	},
+	Crucifixion = {
+		Enabled = true,
+		Range = 40,
+		Resist = false,
+		Break = true
+	},
+	Death = {
+		Type = "Guiding",
+		Hints = {"skskskjs", "######", "¤???", "☄️🥀👁♦️🔜📐"},
+		Cause = "%%%%%%%"
+	}
+})
+
+---====== Debug entity ======---
+
+entity:SetCallback("OnSpawned", function()
+    print("Entity has spawned")
+end)
+
+entity:SetCallback("OnStartMoving", function()
+    print("Entity has started moving")
+end)
+
+entity:SetCallback("OnEnterRoom", function(room: Model, firstTime: boolean)
+    if firstTime == true then
+        print("Entity has entered room: ".. room.Name.. " for the first time")
+    else
+        print("Entity has entered room: ".. room.Name.. " again")
+    end
+end)
+
+entity:SetCallback("OnLookAt", function(lineOfSight: boolean)
+	if lineOfSight == true then
+		print("Player is looking at entity")
+	else
+		print("Player view is obstructed by something")
+	end
+end)
+
+entity:SetCallback("OnRebounding", function(startOfRebound: boolean)
+    if startOfRebound == true then
+        print("Entity has started rebounding")
+	else
+        print("Entity has finished rebounding")
+	end
+end)
+
+entity:SetCallback("OnDespawning", function()
+    print("Entity is despawning")
+end)
+
+entity:SetCallback("OnDespawned", function()
+    print("Entity has despawned")
+end)
+
+entity:SetCallback("OnDamagePlayer", function(newHealth: number)
+	if newHealth <= 0 then
+		print("Entity has killed the player")
+	else
+		print("Entity has damaged the player")
+	end
+end)
+
+--[[
+
+DEVELOPER NOTE:
+By overwriting 'CrucifixionOverwrite' the default crucifixion callback will be replaced with your custom callback.
+
+entity:SetCallback("CrucifixionOverwrite", function()
+    print("Custom crucifixion callback")
+end)
+
+]]--
+
+---====== Run entity ======---
+
+entity:Run(true)
+end
+end)()
+
+
+coroutine.wrap(function()
+    while true do
+        wait(180)
+---====== Load spawner ======---
+
+local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/DOORS-Entity-Spawner-V2/main/init.luau"))()
+
+---====== Create entity ======---
+
+local entity = Spawner:Create({
+	Entity = {
+		Name = "Nyan Cat",
+		Asset = "rbxassetid://11615221354",
+		HeightOffset = 0
+	},
+	Lights = {
+		Flicker = {
+			Enabled = false,
+			Duration = 6
+		},
+		Shatter = true,
+		Repair = false
+	},
+	Earthquake = {
+		Enabled = true
+	},
+	CameraShake = {
+		Enabled = true,
+		Range = 100,
+		Values = {1.5, 60, 0.1, 1} -- Magnitude, Roughness, FadeIn, FadeOut
+	},
+	Movement = {
+		Speed = 140,
+		Delay = 2,
+		Reversed = false
+	},
+	Rebounding = {
+		Enabled = true,
+		Type = "Ambush",
+		Min = 3,
+		Max = 3,
+		Delay = 2
+	},
+	Damage = {
+		Enabled = true,
+		Range = 40,
+		Amount = 125
+	},
+	Crucifixion = {
+		Enabled = true,
+		Range = 40,
+		Resist = false,
+		Break = true
+	},
+	Death = {
+		Type = "Guiding",
+		Hints = {"Ah, the good old times", "ok bye now", "RABARABARABARAB", "OAOAOAOAOAOA"},
+		Cause = "Nyan Cat"
+	}
+})
+
+---====== Debug entity ======---
+
+entity:SetCallback("OnSpawned", function()
+    print("Entity has spawned")
+end)
+
+entity:SetCallback("OnStartMoving", function()
+    print("Entity has started moving")
+end)
+
+entity:SetCallback("OnEnterRoom", function(room: Model, firstTime: boolean)
+    if firstTime == true then
+        print("Entity has entered room: ".. room.Name.. " for the first time")
+    else
+        print("Entity has entered room: ".. room.Name.. " again")
+    end
+end)
+
+entity:SetCallback("OnLookAt", function(lineOfSight: boolean)
+	if lineOfSight == true then
+		print("Player is looking at entity")
+	else
+		print("Player view is obstructed by something")
+	end
+end)
+
+entity:SetCallback("OnRebounding", function(startOfRebound: boolean)
+    if startOfRebound == true then
+        print("Entity has started rebounding")
+	else
+        print("Entity has finished rebounding")
+	end
+end)
+
+entity:SetCallback("OnDespawning", function()
+    print("Entity is despawning")
+end)
+
+entity:SetCallback("OnDespawned", function()
+    print("Entity has despawned")
+end)
+
+entity:SetCallback("OnDamagePlayer", function(newHealth: number)
+	if newHealth <= 0 then
+		print("Entity has killed the player")
+	else
+		print("Entity has damaged the player")
+	end
+end)
+
+--[[
+
+DEVELOPER NOTE:
+By overwriting 'CrucifixionOverwrite' the default crucifixion callback will be replaced with your custom callback.
+
+entity:SetCallback("CrucifixionOverwrite", function()
+    print("Custom crucifixion callback")
+end)
+
+]]--
+
+---====== Run entity ======---
+
+entity:Run(true)
+end
+end)()
+
+
+---====== Load spawner ======---
+
+local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/DOORS-Entity-Spawner-V2/main/init.luau"))()
+
+---====== Create entity ======---
+
+local entity = Spawner:Create({
+	Entity = {
+		Name = "Car",
+		Asset = "rbxassetid://14215126016",
+		HeightOffset = 0
+	},
+	Lights = {
+		Flicker = {
+			Enabled = true,
+			Duration = 7
+		},
+		Shatter = false,
+		Repair = false
+	},
+	Earthquake = {
+		Enabled = true
+	},
+	CameraShake = {
+		Enabled = false,
+		Range = 100,
+		Values = {1.5, 20, 0.1, 1} -- Magnitude, Roughness, FadeIn, FadeOut
+	},
+	Movement = {
+		Speed = 130,
+		Delay = 2,
+		Reversed = false
+	},
+	Rebounding = {
+		Enabled = false,
+		Type = "Ambush",
+		Min = 1,
+		Max = 1,
+		Delay = 2
+	},
+	Damage = {
+		Enabled = true,
+		Range = 40,
+		Amount = 125
+	},
+	Crucifixion = {
+		Enabled = true,
+		Range = 40,
+		Resist = false,
+		Break = true
+	},
+	Death = {
+		Type = "Guiding",
+		Hints = {"vrooooom", "vroooom", "im car", "👍"},
+		Cause = "car"
+	}
+})
+
+---====== Debug entity ======---
+
+entity:SetCallback("OnSpawned", function()
+    print("Entity has spawned")
+end)
+
+entity:SetCallback("OnStartMoving", function()
+    print("Entity has started moving")
+end)
+
+entity:SetCallback("OnEnterRoom", function(room: Model, firstTime: boolean)
+    if firstTime == true then
+        print("Entity has entered room: ".. room.Name.. " for the first time")
+    else
+        print("Entity has entered room: ".. room.Name.. " again")
+    end
+end)
+
+entity:SetCallback("OnLookAt", function(lineOfSight: boolean)
+	if lineOfSight == true then
+		print("Player is looking at entity")
+	else
+		print("Player view is obstructed by something")
+	end
+end)
+
+entity:SetCallback("OnRebounding", function(startOfRebound: boolean)
+    if startOfRebound == true then
+        print("Entity has started rebounding")
+	else
+        print("Entity has finished rebounding")
+	end
+end)
+
+entity:SetCallback("OnDespawning", function()
+    print("Entity is despawning")
+end)
+
+entity:SetCallback("OnDespawned", function()
+    print("Entity has despawned")
+end)
+
+entity:SetCallback("OnDamagePlayer", function(newHealth: number)
+	if newHealth <= 0 then
+		print("Entity has killed the player")
+	else
+		print("Entity has damaged the player")
+	end
+end)
+
+--[[
+
+DEVELOPER NOTE:
+By overwriting 'CrucifixionOverwrite' the default crucifixion callback will be replaced with your custom callback.
+
+entity:SetCallback("CrucifixionOverwrite", function()
+    print("Custom crucifixion callback")
+end)
+
+]]--
+
+---====== Run entity ======---
+
+entity:Run(true)
+end
+end)()
