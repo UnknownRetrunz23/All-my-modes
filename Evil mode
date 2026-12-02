@@ -2,7 +2,9 @@ require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("
 wait(2) require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Sugested by Tinybat611",true)
 wait(2) require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Made by Unknown",true)
 wait(2) require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("😏",true)
+
 -- Items
+
 local player = game.Players.LocalPlayer
 local humanoid = player.Character:WaitForChild("Humanoid")
 local plush = game:GetObjects("rbxassetid://102151142663175")[1]
@@ -173,7 +175,7 @@ local achievementGiver = loadstring(game:HttpGet(
 			Title = "Lagging a lot",
 			Desc = "My wifi is horrible",
 			Reason = "Encounter Error",
-			Image = "rbxassetid://81795620517958"
+			Image = "rbxassetid://73001578020111"
 		})
 
 
@@ -315,7 +317,7 @@ local achievementGiver = loadstring(game:HttpGet(
 			Title = "A familiar face",
 			Desc = "Im back mafakas",
 			Reason = "Encounter Nightmare Smile",
-			Image = "rbxassetid://81795620517958"
+			Image = "rbxassetid://98291722028338"
 		})
 
 
@@ -457,7 +459,7 @@ local achievementGiver = loadstring(game:HttpGet(
 			Title = "Not a sound",
 			Desc = "I'm hunting wabbits",
 			Reason = "Encounter Silence",
-			Image = "rbxassetid://81795620517958"
+			Image = "rbxassetid://91211764677546"
 		})
 
 
@@ -599,7 +601,7 @@ local achievementGiver = loadstring(game:HttpGet(
 			Title = "Gone missing",
 			Desc = "This is not where I was:,
 			Reason = "Encounter Lost",
-			Image = "rbxassetid://81795620517958"
+			Image = "rbxassetid://108747188460719"
 		})
 
 
@@ -679,7 +681,7 @@ local entity = Spawner:Create({
 	Death = {
 		Type = "Guiding",
 		Hints = {"Death", "Hints", "Go", "Here"},
-		Cause = "A-50"
+		Cause = "A-52"
 	}
 })
 
@@ -741,7 +743,7 @@ local achievementGiver = loadstring(game:HttpGet(
 			Title = "Out of archivs",
 			Desc = "You ain't supposed to be here",
 			Reason = "Encounter A-52",
-			Image = "rbxassetid://81795620517958"
+			Image = "rbxassetid://125137399246072"
 		})
 
 
@@ -883,6 +885,18 @@ By overwriting 'CrucifixionOverwrite' the default crucifixion callback will be r
 entity:SetCallback("CrucifixionOverwrite", function()
     print("Custom crucifixion callback")
 end)
+
+local achievementGiver = loadstring(game:HttpGet(
+			"https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Custom%20Achievements/Source.lua"
+		))()
+
+		achievementGiver({
+			Title = "Guess who's here",
+			Desc = "This isn't familiar",
+			Reason = "Encounter Devour",
+			Image = "rbxassetid://108819877237162"
+		})
+
 
 ]]--
 
