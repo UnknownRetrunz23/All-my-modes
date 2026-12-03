@@ -60,17 +60,7 @@ local entity = Spawner:Create({
 		Name = "Error",
 		Asset "rbxassetid://134153833048108",
 		HeightOffset = 0
-        ModelCycling = {
-        Enabled = true,
-        Models = {
-        "rbxassetid://134153833048108",
-        "rbxassetid://101514404914442",
-    },
-
-    ChangeInterval = 1,
-    RandomOrder = false
-
-	},
+        
 	Lights = {
 		Flicker = {
 			Enabled = true,
@@ -100,7 +90,7 @@ local entity = Spawner:Create({
 		Delay = 2
 	},
 	Damage = {
-		Enabled = true,
+		Enabled = false,
 		Range = 40,
 		Amount = 125
 	},
