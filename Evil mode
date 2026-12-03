@@ -42,7 +42,7 @@ end)
 
 loadstring(game:HttpGet("https://raw.githubusercontent.com/Junbbinopro/Guiding-light-candle/refs/heads/main/Candle"))()
 
-- [Entities]
+-- [Entities]
 
 -- Error
 
@@ -60,11 +60,9 @@ local entity = Spawner:Create({
 		Name = "Error",
 		Asset "rbxassetid://134153833048108",
 		HeightOffset = 0
-
- "ModelCycling = {
-    Enabled = true,
-
-    Models = {
+        ModelCycling = {
+        Enabled = true,
+        Models = {
         "rbxassetid://134153833048108",
         "rbxassetid://101514404914442",
     },
@@ -899,8 +897,6 @@ local achievementGiver = loadstring(game:HttpGet(
 			Image = "rbxassetid://108819877237162"
 		})
 
-
-]]--
 
 ---====== Run entity ======---
 
