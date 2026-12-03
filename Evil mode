@@ -58,7 +58,10 @@ local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/Regul
 local entity = Spawner:Create({
 	Entity = {
 		Name = "Error",
-		Asset = "ModelCycling = {
+		Asset "rbxassetid://134153833048108",
+		HeightOffset = 0
+
+ "ModelCycling = {
     Enabled = true,
 
     Models = {
@@ -68,8 +71,7 @@ local entity = Spawner:Create({
 
     ChangeInterval = 1,
     RandomOrder = false
-},",
-		HeightOffset = 0
+
 	},
 	Lights = {
 		Flicker = {
@@ -599,7 +601,7 @@ local achievementGiver = loadstring(game:HttpGet(
 
 		achievementGiver({
 			Title = "Gone missing",
-			Desc = "This is not where I was:,
+			Desc = "This is not where I was",
 			Reason = "Encounter Lost",
 			Image = "rbxassetid://108747188460719"
 		})
