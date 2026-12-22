@@ -119,3 +119,38 @@ end)()
 coroutine.wrap(function() 
      while true do 
          wait(3789)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/Grudge"))()
+end
+end)()
+
+
+coroutine.wrap(function() 
+     while true do 
+         wait(4070)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/Fear"))()
+end
+end)()
+
+
+coroutine.wrap(function() 
+     while true do 
+         wait(4444)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/B-60"))()
+end
+end)()
+
+
+coroutine.wrap(function() 
+     while true do 
+         wait(4835)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/Happy"))()
+end
+end)()
+
+
+coroutine.wrap(function() 
+     while true do 
+         wait(5111)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/Infe*no"))()
+end
+end)()
