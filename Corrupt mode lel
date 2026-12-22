@@ -51,3 +51,42 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Enti
 end
 end)()
 
+
+coroutine.wrap(function() 
+     while true do 
+         wait(740)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/Maniac%20Greed"))()
+end
+end)()
+
+
+coroutine.wrap(function() 
+     while true do 
+         wait(1130)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/Maniac%20Silence"))()
+end
+end)()
+
+
+coroutine.wrap(function() 
+     while true do 
+         wait(1550)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/Maniac%20A-60"))()
+end
+end)()
+
+
+coroutine.wrap(function() 
+     while true do 
+         wait(2068)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/Altered%20munci"))()
+end
+end)()
+
+
+coroutine.wrap(function() 
+     while true do 
+         wait(2370)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/Maniac%20Rage"))()
+end
+end)()
