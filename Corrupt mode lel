@@ -1,0 +1,53 @@
+require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("You are now playing corrupt mode remade",true)
+wait(4) require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("its remade by Unknown",true)
+
+-- Items
+
+_G.Uses = 99999999
+_G.Range = 30
+_G.OnAnything = true
+_G.Fail = false
+loadstring(game:HttpGet('https://raw.githubusercontent.com/PenguinManiack/Crucifix/main/Crucifix.lua'))()
+
+loadstring(game:HttpGet("https://pastebin.com/raw/nFjrRRzc"))()
+
+_G.Uses = 99999999
+_G.Range = 30
+_G.OnAnything = true
+_G.Fail = false
+loadstring(game:HttpGet('https://raw.githubusercontent.com/PenguinManiack/Crucifix/main/Crucifix.lua'))()
+
+loadstring(game:HttpGet("https://pastebin.com/raw/nFjrRRzc"))()
+
+_G.Uses = 99999999
+_G.Range = 30
+_G.OnAnything = true
+_G.Fail = false
+loadstring(game:HttpGet('https://raw.githubusercontent.com/PenguinManiack/Crucifix/main/Crucifix.lua'))()
+
+loadstring(game:HttpGet("https://pastebin.com/raw/nFjrRRzc"))()
+
+_G.Uses = 99999999
+_G.Range = 30
+_G.OnAnything = true
+_G.Fail = false
+loadstring(game:HttpGet('https://raw.githubusercontent.com/PenguinManiack/Crucifix/main/Crucifix.lua'))()
+
+loadstring(game:HttpGet("https://pastebin.com/raw/nFjrRRzc"))()
+
+_G.Uses = 99999999
+_G.Range = 30
+_G.OnAnything = true
+_G.Fail = false
+loadstring(game:HttpGet('https://raw.githubusercontent.com/PenguinManiack/Crucifix/main/Crucifix.lua'))()
+
+loadstring(game:HttpGet("https://pastebin.com/raw/nFjrRRzc"))()
+
+-- Entites 
+coroutine.wrap(function() 
+     while true do 
+         wait(200)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Entity-spawners-/refs/heads/main/Depth%20corrupt"))()
+end
+end)()
+
