@@ -90,3 +90,32 @@ coroutine.wrap(function()
 loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/Maniac%20Rage"))()
 end
 end)()
+
+
+coroutine.wrap(function() 
+     while true do 
+         wait(2936)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/Eater"))()
+end
+end)()
+
+
+coroutine.wrap(function() 
+     while true do 
+         wait(3056)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/Alpha%20rush"))()
+end
+end)()
+
+
+coroutine.wrap(function() 
+     while true do 
+         wait(3255)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Corrupt-mode-/refs/heads/main/Blackout"))()
+end
+end)()
+
+
+coroutine.wrap(function() 
+     while true do 
+         wait(3789)
