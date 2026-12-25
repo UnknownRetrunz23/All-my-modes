@@ -33,14 +33,34 @@ end)()
 coroutine.wrap(function() 
      while true do 
          wait(970)
-loadstring(game:HttpGet("https://pastefy.app/jBm2wwN7"))()
+loadstring(game:HttpGet("https://pastefy.app/jBm2wwN7/raw"))()
+end
+end)()
+
+coroutine.wrap(function() 
+     while true do 
+         wait(63)
+loadstring(game:HttpGet("https://pastefy.app/3tnzNa5o/raw"))()
 end
 end)()
 
 coroutine.wrap(function() 
      while true do 
          wait(1310)
-loadstring(game:HttpGet("https://pastefy.app/jBm2wwN7"))()
+loadstring(game:HttpGet("https://pastify.net/JiwqMD/raw"))()
 end
 end)()
 
+coroutine.wrap(function() 
+     while true do 
+         wait(1690)
+loadstring(game:HttpGet("https://pastefy.app/idtJFJcy"))()
+end
+end)()
+
+coroutine.wrap(function() 
+     while true do 
+         wait(2068)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/idkman60093/Custom-Entity/refs/heads/main/Questioner-Entity"))()
+end
+end)()
