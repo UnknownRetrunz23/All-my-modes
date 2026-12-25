@@ -1,6 +1,7 @@
 require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Angryness mode executed",true)
-wait(2) require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Collab between @i_am_uunknownn, @tinybat611, @ppppppwpsp_46079 and @idkwtisthis445",true)
-wait(2) require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("hope u enjoy",true)
+wait(2)require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Collab between @i_am_uunknownn, @tinybat611, @ppppppwpsp_46079 and @idkwtisthis445",true)
+wait(2)require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Credits to ratei, greendepth, og hunger /ew/, ripsilence, tinybat and Zephyr",true)
+wait(2)require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("hope u enjoy",true)
 
 coroutine.wrap(function() 
      while true do 
