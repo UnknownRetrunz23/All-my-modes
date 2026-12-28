@@ -1,0 +1,11 @@
+if game.ReplicatedStorage.GameData.DoorsOpened.Value % 15 == 0 then
+loadstring(game:HttpGet("https://github.com/reboundplayz/Doors-Fixed-Modes/raw/refs/heads/main/death"))()
+end
+
+if game.ReplicatedStorage.GameData.DoorsOpened.Value % 20 == 0 then
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Entity-spawners-/refs/heads/main/C6ZA9Q1"))()   
+end
+
+if game.ReplicatedStorage.GameData.DoorsOpened.Value % 22 == 0 then
+loadstring(game:HttpGet("https://raw.githubusercontent.com/UnknownRetrunz23/Strange-mode-depth-spawner/refs/heads/main/Depth%20strange%20mode"))()    
+end
